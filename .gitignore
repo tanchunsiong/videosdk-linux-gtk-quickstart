@@ -75,8 +75,13 @@ zoomus.conf.backup
 setup-pulseaudio.sh
 
 # Large library directories (excluded but structure preserved with .gitkeep)
-src/include/ffmpeg/
-src/include/zoom_video_sdk/
-src/lib/ffmpeg/
+!src/lib/zoom_video_sdk/.gitkeep
+!src/include/.gitkeep
+!src/include/zoom_video_sdk/.gitkeep
+!src/include/zoom_video_sdk/helpers/.gitkeep
 src/lib/zoom_video_sdk/
+src/lib/ffmpeg/
+
+src/include/ffmpeg/
 src/include/json.hpp
+src/include/zoom_video_sdk/*
