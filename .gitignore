@@ -69,7 +69,6 @@ logs/
 
 # Configuration backups
 *.conf.backup
-zoomus.conf.backup
 
 # PulseAudio setup script (if not needed in repo)
 setup-pulseaudio.sh
