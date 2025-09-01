@@ -60,9 +60,8 @@ else()
     set(GUI_SOURCES "")
 endif()
 
-add_executable(${TARGET_NAME} 
-                                 ${CMAKE_CURRENT_SOURCE_DIR}/zoom_v-sdk_linux_bot.cpp  
-                                 ${CMAKE_CURRENT_SOURCE_DIR}/WebService.cpp
+add_executable(${TARGET_NAME}
+                                 ${CMAKE_CURRENT_SOURCE_DIR}/zoom_v-sdk_linux_bot.cpp
                                  ${GUI_SOURCES})
 
 target_link_libraries(${TARGET_NAME}  PkgConfig::deps)

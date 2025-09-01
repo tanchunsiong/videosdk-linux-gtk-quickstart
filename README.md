@@ -1,10 +1,10 @@
-# Zoom Video SDK Linux - Skeleton Demo
+# Zoom Video SDK Linux GTK Quickstart
 
-A comprehensive learning guide and demonstration application for new developers getting started with the Zoom Video SDK on Linux.
+A quickstart guide and demonstration application for getting started with the Zoom Video SDK on Linux using GTK.
 
 ## 📚 What You'll Learn
 
-This skeleton demo teaches you how to:
+This quickstart teaches you how to:
 - **Start and join video sessions** using the Zoom Video SDK
 - **Render video streams** from yourself and other participants
 - **Handle audio controls** (mute/unmute microphone)
@@ -45,8 +45,8 @@ sudo yum install glib2-devel jsoncpp-devel
 
 1. **Clone and navigate to the project:**
    ```bash
-   git clone https://github.com/tanchunsiong/zoom_videosdk_linux_rawdatademos.git
-   cd zoom_videosdk_linux_rawdatademos/SkeletonExample
+   git clone https://github.com/zoom/videosdk-linux-gtk-quickstart.git
+   cd videosdk-linux-gtk-quickstart
    ```
 
 2. **Build the application:**
@@ -346,15 +346,10 @@ pkg-config --modversion sdl2
 ## 📚 Learning Resources
 
 ### Next Steps
-1. **Explore other demos** in the repository
+1. **Explore the code** in this repository
 2. **Read Zoom Video SDK documentation**
 3. **Experiment with additional features** like screen sharing
 4. **Build your own video application** using this as a foundation
-
-### Related Examples
-- **GetRawVideoAndAudioExample**: Learn raw data handling
-- **ChatExample**: Add text messaging to your app
-- **CloudRecordingExample**: Implement session recording
 
 ## 🤝 Contributing
 
@@ -370,4 +365,4 @@ This project follows the same license as the original Zoom Video SDK Linux demos
 
 ---
 
-**Happy Learning!** 🎉 This skeleton demo provides a solid foundation for understanding video SDK integration on Linux. Start here, experiment, and build amazing video applications!
+**Happy Learning!** 🎉 This quickstart provides a solid foundation for understanding video SDK integration on Linux. Start here, experiment, and build amazing video applications!

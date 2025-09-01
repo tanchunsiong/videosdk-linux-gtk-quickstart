@@ -151,7 +151,7 @@ AudioPlayback* g_audio_playback = nullptr;
 #include "helpers/zoom_video_sdk_chat_helper_interface.h"
 #include "zoom_video_sdk_chat_message_interface.h"
 
-#include "WebService.h"
+
 
 using Json = nlohmann::json;
 USING_ZOOM_VIDEO_SDK_NAMESPACE
@@ -160,7 +160,6 @@ GMainLoop* loop;
 
 //these are controls to demonstrate the flow
 bool enableChat = true;
-bool getSignatureFromWebService = true;
 
 // Global variables
 bool g_in_session = false;
