@@ -1227,7 +1227,7 @@ void joinVideoSDKSession(std::string& session_name, std::string& session_psw, st
 	ZoomVideoSDKRawDataMemoryMode heap = ZoomVideoSDKRawDataMemoryMode::ZoomVideoSDKRawDataMemoryModeHeap;
 	video_sdk_obj = CreateZoomVideoSDKObj();
 	ZoomVideoSDKInitParams init_params;
-	init_params.domain = "https://go.zoom.us";
+	init_params.domain = "https://zoom.us";
 	init_params.enableLog = true;
 	init_params.logFilePrefix = "zoom_videosdk_demo";
 	init_params.videoRawDataMemoryMode = ZoomVideoSDKRawDataMemoryModeHeap;
@@ -1300,7 +1300,7 @@ void on_join_session_clicked()
         ZoomVideoSDKRawDataMemoryMode heap = ZoomVideoSDKRawDataMemoryMode::ZoomVideoSDKRawDataMemoryModeHeap;
         video_sdk_obj = CreateZoomVideoSDKObj();
         ZoomVideoSDKInitParams init_params;
-        init_params.domain = "https://go.zoom.us";
+        init_params.domain = "https://zoom.us";
         init_params.enableLog = true;
         init_params.logFilePrefix = "zoom_videosdk_demo";
         init_params.videoRawDataMemoryMode = ZoomVideoSDKRawDataMemoryModeHeap;
@@ -1749,7 +1749,7 @@ int main(int argc, char* argv[])
     ZoomVideoSDKRawDataMemoryMode heap = ZoomVideoSDKRawDataMemoryMode::ZoomVideoSDKRawDataMemoryModeHeap;
     video_sdk_obj = CreateZoomVideoSDKObj();
     ZoomVideoSDKInitParams init_params;
-    init_params.domain = "https://go.zoom.us";
+    init_params.domain = "https://zoom.us";
     init_params.enableLog = true;
     init_params.logFilePrefix = "zoom_videosdk_demo";
     init_params.videoRawDataMemoryMode = ZoomVideoSDKRawDataMemoryModeHeap;

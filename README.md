@@ -12,13 +12,6 @@ This quickstart teaches you how to:
 - **Select different devices** (cameras, microphones, speakers)
 - **Build a complete video conferencing application** with GTK GUI
 
-## 🎯 Target Audience
-
-This demo is perfect for:
-- **New developers** learning video SDK integration
-- **Linux developers** building video conferencing applications
-- **Students** studying real-time communication technologies
-- **Engineers** prototyping video features
 
 ## 🚀 Quick Start
 
@@ -31,14 +24,15 @@ Install the required development libraries:
 sudo apt update
 sudo apt install build-essential cmake
 sudo apt install libgtkmm-3.0-dev libsdl2-dev
-sudo apt install libglib2.0-dev libjsoncpp-dev
+sudo apt install libglib2.0-dev libasound2-dev libcurl4-openssl-dev
+# JSON library (automatically downloaded by CMake - nlohmann/json)
 ```
 
 **CentOS/RHEL/Fedora:**
 ```bash
 sudo yum groupinstall "Development Tools"
 sudo yum install cmake gtkmm30-devel SDL2-devel
-sudo yum install glib2-devel jsoncpp-devel
+sudo yum install glib2-devel alsa-lib-devel libcurl-devel
 ```
 
 ### Build and Run
@@ -84,10 +78,13 @@ sudo yum install glib2-devel jsoncpp-devel
 - **Separate Video Controls**: Independent start/stop controls for self and remote video
 - **Side-by-Side Layout**: Clean separation between your video and others
 
-#### 🎤 **Audio Controls**
+#### 🎤 **Audio System**
+- **ALSA Integration**: Professional audio playback using Advanced Linux Sound Architecture
+- **Multi-channel Audio**: Mixed, one-way, and shared audio streams
+- **Real-time Processing**: Low-latency audio routing to system speakers
 - **Mute/Unmute Microphone**: Toggle your audio transmission
 - **Audio Status Indicators**: Visual feedback for audio state
-- **Real-time Audio Control**: Instant mute/unmute during sessions
+- **Device Management**: Microphone and speaker selection
 
 #### 🔧 **Device Selection**
 - **Camera Selection**: Choose from available cameras with dropdown menu
@@ -100,6 +97,21 @@ sudo yum install glib2-devel jsoncpp-devel
 - **Leave Sessions**: Gracefully disconnect with proper cleanup
 - **Session Status**: Real-time status updates and error handling
 - **Automatic Setup**: Device enumeration and video initialization
+
+#### 💬 **Chat System**
+- **Real-time Messaging**: Send and receive messages during sessions
+- **Private Chat**: Direct messages to specific participants
+- **Group Chat**: Messages visible to all participants
+
+#### 📐 **Video Quality Control**
+- **Multiple Resolutions**: 90P, 180P, 360P, 720P, 1080P options
+- **Dynamic Switching**: Change resolution during active calls
+- **Quality Optimization**: Automatic quality adjustment based on network
+
+#### 👁️ **Advanced Video Features**
+- **Camera Preview**: See your camera feed before joining
+- **Remote Video Streaming**: Handle multiple remote participant streams
+- **Raw Data Processing**: Direct access to video frame data
 
 ## 🏗️ Application Architecture
 
@@ -154,7 +166,7 @@ The application demonstrates how to:
 ```cpp
 // Initialize the SDK
 ZoomVideoSDKInitParams init_params;
-init_params.domain = "https://go.zoom.us";
+init_params.domain = "https://zoom.us";
 init_params.enableLog = true;
 video_sdk_obj->initialize(init_params);
 
@@ -311,8 +323,14 @@ Edit `src/bin/config.json`:
 # Missing GTK development headers
 sudo apt install libgtkmm-3.0-dev
 
-# Missing SDL2 development headers  
+# Missing SDL2 development headers
 sudo apt install libsdl2-dev
+
+# Missing ALSA development headers
+sudo apt install libasound2-dev
+
+# Missing cURL development headers
+sudo apt install libcurl4-openssl-dev
 
 # Missing CMake
 sudo apt install cmake
@@ -343,26 +361,4 @@ pkg-config --modversion gtk+-3.0
 pkg-config --modversion sdl2
 ```
 
-## 📚 Learning Resources
 
-### Next Steps
-1. **Explore the code** in this repository
-2. **Read Zoom Video SDK documentation**
-3. **Experiment with additional features** like screen sharing
-4. **Build your own video application** using this as a foundation
-
-## 🤝 Contributing
-
-This is a learning resource! Feel free to:
-- **Report issues** you encounter while learning
-- **Suggest improvements** to the documentation
-- **Share your modifications** and enhancements
-- **Ask questions** about the implementation
-
-## 📄 License
-
-This project follows the same license as the original Zoom Video SDK Linux demos repository.
-
----
-
-**Happy Learning!** 🎉 This quickstart provides a solid foundation for understanding video SDK integration on Linux. Start here, experiment, and build amazing video applications!
