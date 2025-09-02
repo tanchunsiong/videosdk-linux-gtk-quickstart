@@ -85,7 +85,6 @@ src/include/zoom_video_sdk/helpers/*.h
 src/include/zoom_video_sdk/*.h
 src/include/json.hpp
 src/lib/zoom_video_sdk/*.so*
-src/lib/ffmpeg
 
 
 src/lib/zoom_video_sdk/qt_libs/**/*
