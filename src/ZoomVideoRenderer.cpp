@@ -92,6 +92,13 @@ void ZoomVideoRenderer::onRawDataFrameReceived(YUVRawDataI420* data)
 void ZoomVideoRenderer::onRawDataStatusChanged(RawDataStatus status)
 {
     const char* status_str = (status == RawData_On) ? "ON" : "OFF";
-    std::cout << "ZoomVideoRenderer: Raw data status changed to " << status_str 
+    std::cout << "ZoomVideoRenderer: Raw data status changed to " << status_str
               << " for user " << (subscribed_user_ ? subscribed_user_->getUserName() : "unknown") << std::endl;
+}
+
+void ZoomVideoRenderer::onShareCursorDataReceived(ZoomVideoSDKShareCursorData info)
+{
+    // Handle cursor data if needed for video rendering
+    // For now, just log the event
+    std::cout << "ZoomVideoRenderer: Share cursor data received" << std::endl;
 }

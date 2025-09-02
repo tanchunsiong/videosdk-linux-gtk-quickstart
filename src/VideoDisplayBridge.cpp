@@ -53,11 +53,18 @@ VideoDisplayBridge::VideoDisplayBridge(IZoomVideoSDKUser* user, VideoRenderer* r
     : user_(user), video_renderer_(renderer), is_share_screen_(isShareScreen)
 {
     instance_id_ = instance_count++;
-    if (user_ && user_->GetSharePipe()) {
-        current_resolution_ = ZoomVideoSDKResolution_720P;
-        user_->GetSharePipe()->subscribe(ZoomVideoSDKResolution_720P, this);
-        list_.push_back(this);
-        std::cout << "VideoDisplayBridge: Subscribed to share screen for user " << user_->getUserName() << std::endl;
+    if (user_ && isShareScreen) {
+        // Get share action list and find active share
+        IVideoSDKVector<IZoomVideoSDKShareAction*>* shareList = user_->getShareActionList();
+        if (shareList && shareList->GetCount() > 0) {
+            IZoomVideoSDKShareAction* shareAction = shareList->GetItem(0);
+            if (shareAction && shareAction->getSharePipe()) {
+                current_resolution_ = ZoomVideoSDKResolution_720P;
+                shareAction->getSharePipe()->subscribe(ZoomVideoSDKResolution_720P, this);
+                list_.push_back(this);
+                std::cout << "VideoDisplayBridge: Subscribed to share screen for user " << user_->getUserName() << std::endl;
+            }
+        }
     }
 }
 
@@ -83,8 +90,15 @@ VideoDisplayBridge::VideoDisplayBridge(IZoomVideoSDKUser* user, VideoRenderer* r
 VideoDisplayBridge::~VideoDisplayBridge()
 {
     if (user_) {
-        if (is_share_screen_ && user_->GetSharePipe()) {
-            user_->GetSharePipe()->unSubscribe(this);
+        if (is_share_screen_) {
+            // Get share action list and find active share for unsubscription
+            IVideoSDKVector<IZoomVideoSDKShareAction*>* shareList = user_->getShareActionList();
+            if (shareList && shareList->GetCount() > 0) {
+                IZoomVideoSDKShareAction* shareAction = shareList->GetItem(0);
+                if (shareAction && shareAction->getSharePipe()) {
+                    shareAction->getSharePipe()->unSubscribe(this);
+                }
+            }
         } else if (user_->GetVideoPipe()) {
             user_->GetVideoPipe()->unSubscribe(this);
         }

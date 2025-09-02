@@ -26,6 +26,7 @@ private:
     // IZoomVideoSDKRawDataPipeDelegate implementation
     virtual void onRawDataFrameReceived(YUVRawDataI420* data) override;
     virtual void onRawDataStatusChanged(RawDataStatus status) override;
+    virtual void onShareCursorDataReceived(ZoomVideoSDKShareCursorData info) override;
     
     VideoRenderer* video_renderer_;
     IZoomVideoSDKUser* subscribed_user_;

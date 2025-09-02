@@ -771,20 +771,45 @@ public:
 	virtual void onSessionLeave()
 	{
 		printf("Left session.\n");
-		
+
 		// Clean up audio playback system
 		if (g_audio_playback) {
 			printf("Cleaning up audio playback system\n");
 			delete g_audio_playback;
 			g_audio_playback = nullptr;
 		}
-		
+
 		// Update UI on main thread
 		g_idle_add([](gpointer data) -> gboolean {
 			g_in_session = false;
 			updateStatus("Left session");
 			updateButtonStates();
-			
+
+#if BUILD_GUI
+			// Clean up self video when leaving session
+			cleanupSelfVideo();
+#endif
+			return G_SOURCE_REMOVE;
+		}, nullptr);
+	};
+
+	virtual void onSessionLeave(ZoomVideoSDKSessionLeaveReason eReason)
+	{
+		printf("Left session with reason: %d\n", (int)eReason);
+
+		// Clean up audio playback system
+		if (g_audio_playback) {
+			printf("Cleaning up audio playback system\n");
+			delete g_audio_playback;
+			g_audio_playback = nullptr;
+		}
+
+		// Update UI on main thread
+		g_idle_add([](gpointer data) -> gboolean {
+			g_in_session = false;
+			updateStatus("Left session");
+			updateButtonStates();
+
 #if BUILD_GUI
 			// Clean up self video when leaving session
 			cleanupSelfVideo();
@@ -934,9 +959,13 @@ public:
 		IVideoSDKVector<IZoomVideoSDKUser*>* userList) {
 
 	};
-	virtual void onUserShareStatusChanged(IZoomVideoSDKShareHelper* pShareHelper, IZoomVideoSDKUser* pUser, ZoomVideoSDKShareStatus status, ZoomVideoSDKShareType type) {
+	virtual void onUserShareStatusChanged(IZoomVideoSDKShareHelper* pShareHelper, IZoomVideoSDKUser* pUser, IZoomVideoSDKShareAction* pShareAction) {}
 
-	}
+	virtual void onShareContentChanged(IZoomVideoSDKShareHelper* pShareHelper, IZoomVideoSDKUser* pUser, IZoomVideoSDKShareAction* pShareAction) {}
+
+	virtual void onFailedToStartShare(IZoomVideoSDKShareHelper* pShareHelper, IZoomVideoSDKUser* pUser) {}
+
+	virtual void onShareSettingChanged(ZoomVideoSDKShareSetting setting) {}
 
 	virtual void onUserRecordingConsent(IZoomVideoSDKUser* pUser) { };
 
@@ -1105,8 +1134,42 @@ public:
 	
 	};
 	virtual void onLiveTranscriptionMsgError(ILiveTranscriptionLanguage* spokenLanguage, ILiveTranscriptionLanguage* transcriptLanguage) {
-	
+
 	};
+
+	virtual void onSpokenLanguageChanged(ILiveTranscriptionLanguage* spokenLanguage) {}
+
+	virtual void onShareNetworkStatusChanged(ZoomVideoSDKNetworkStatus shareNetworkStatus, bool isSendingShare) {}
+
+	virtual void onAnnotationPrivilegeChange(IZoomVideoSDKUser* pUser, IZoomVideoSDKShareAction* pShareAction) {}
+
+	virtual void onSpotlightVideoChanged(IZoomVideoSDKVideoHelper* pVideoHelper, IVideoSDKVector<IZoomVideoSDKUser*>* userList) {}
+
+	virtual void onBindIncomingLiveStreamResponse(bool bSuccess, const zchar_t* strStreamKeyID) {}
+
+	virtual void onUnbindIncomingLiveStreamResponse(bool bSuccess, const zchar_t* strStreamKeyID) {}
+
+	virtual void onIncomingLiveStreamStatusResponse(bool bSuccess, IVideoSDKVector<IncomingLiveStreamStatus>* pStreamsStatusList) {}
+
+	virtual void onStartIncomingLiveStreamResponse(bool bSuccess, const zchar_t* strStreamKeyID) {}
+
+	virtual void onStopIncomingLiveStreamResponse(bool bSuccess, const zchar_t* strStreamKeyID) {}
+
+	virtual void onShareContentSizeChanged(IZoomVideoSDKShareHelper* pShareHelper, IZoomVideoSDKUser* pUser, IZoomVideoSDKShareAction* pShareAction) {}
+
+	virtual void onSubSessionStatusChanged(ZoomVideoSDKSubSessionStatus status, IVideoSDKVector<ISubSessionKit*>* pSubSessionKitList) {}
+
+	virtual void onSubSessionManagerHandle(IZoomVideoSDKSubSessionManager* pManager) {}
+
+	virtual void onSubSessionParticipantHandle(IZoomVideoSDKSubSessionParticipant* pParticipant) {}
+
+	virtual void onSubSessionUsersUpdate(ISubSessionKit* pSubSessionKit) {}
+
+	virtual void onBroadcastMessageFromMainSession(const zchar_t* sMessage, const zchar_t* sUserName) {}
+
+	virtual void onSubSessionUserHelpRequest(ISubSessionUserHelpRequestHandler* pHandler) {}
+
+	virtual void onSubSessionUserHelpRequestResult(ZoomVideoSDKUserHelpRequestResult eResult) {}
 	virtual void onChatMsgDeleteNotification(IZoomVideoSDKChatHelper* pChatHelper, const zchar_t* msgID, ZoomVideoSDKChatMessageDeleteType deleteBy) {
 		if (enableChat) {
 

@@ -117,11 +117,23 @@ void RemoteVideoRawDataHandler::onRawDataStatusChanged(RawDataStatus status)
         std::cout << " for user " << current_user_->getUserName();
     }
     std::cout << std::endl;
-    
+
     // Update subscription status based on raw data status
     if (status == RawData_Off && is_subscribed_)
     {
         std::cout << "RemoteVideoRawDataHandler: Raw data turned off, cleaning up subscription" << std::endl;
         Unsubscribe();
     }
+}
+
+void RemoteVideoRawDataHandler::onShareCursorDataReceived(ZoomVideoSDKShareCursorData info)
+{
+    // Handle cursor data if needed for remote video rendering
+    // For now, just log the event
+    std::cout << "RemoteVideoRawDataHandler: Share cursor data received";
+    if (current_user_)
+    {
+        std::cout << " for user " << current_user_->getUserName();
+    }
+    std::cout << std::endl;
 }

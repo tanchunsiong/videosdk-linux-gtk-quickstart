@@ -18,6 +18,7 @@ public:
 private:
     virtual void onRawDataFrameReceived(YUVRawDataI420* data) override;
     virtual void onRawDataStatusChanged(RawDataStatus status) override;
+    virtual void onShareCursorDataReceived(ZoomVideoSDKShareCursorData info) override;
     
 private:
     VideoRenderer* video_renderer_;

@@ -103,3 +103,10 @@ void PreviewVideoHandler::onRawDataStatusChanged(RawDataStatus status)
     const char* status_str = (status == RawData_On) ? "ON" : "OFF";
     std::cout << "PreviewVideoHandler: Preview status changed to " << status_str << std::endl;
 }
+
+void PreviewVideoHandler::onShareCursorDataReceived(ZoomVideoSDKShareCursorData info)
+{
+    // Handle cursor data if needed for preview rendering
+    // For now, just log the event
+    std::cout << "PreviewVideoHandler: Share cursor data received" << std::endl;
+}
