@@ -13,6 +13,18 @@ This quickstart teaches you how to:
 - **Build a complete video conferencing application** with GTK GUI
 
 
+## 📦 SDK Setup
+
+### Download Zoom Video SDK
+You need to download the Zoom Video SDK for Linux from [marketplace.zoom.us](https://marketplace.zoom.us). After downloading and extracting the SDK:
+
+1. **Header files** → Copy to `src/include/zoom_video_sdk/`
+2. **Library files (.so)** → Copy to `src/lib/zoom_video_sdk/`
+   - `libcml.so`
+   - `libmpg123.so`
+   - `libvideosdk.so`
+3. **Qt libraries** → Copy to `src/lib/zoom_video_sdk/qt_libs/`
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -229,6 +241,94 @@ videoHelper->stopVideo();
 - **`VideoDisplayBridge.h/cpp`**: Video pipeline management
 - **`PreviewVideoHandler.h/cpp`**: Camera preview functionality
 
+## 📁 Source Code File Groupings
+
+### 🎥 **Video Rendering System**
+- **`VideoRenderer.h/cpp`**: Core SDL2-based video rendering engine
+  - Converts YUV420 video data to RGB for GTK display
+  - Manages video frame buffers and rendering
+
+- **`VideoDisplayBridge.h/cpp`**: Video pipeline orchestration
+  - Connects Zoom SDK to video renderers
+  - Handles video stream subscription/unsubscription
+  - Routes video data between SDK and display
+
+### 🔄 **Zoom SDK Integration**
+- **`ZoomVideoRenderer.h/cpp`**: Zoom SDK video pipe integration
+  - Implements Zoom's video rendering interfaces
+  - Handles raw video data from SDK
+  - Manages video resolution and quality
+
+### 📹 **Video Input/Output**
+- **`PreviewVideoHandler.h/cpp`**: Camera preview functionality
+  - Shows camera feed before joining sessions
+  - Handles local video preview streams
+
+- **`RemoteVideoRawDataHandler.h/cpp`**: Remote participant video
+  - Processes incoming video from other participants
+  - Manages multiple remote video streams
+  - Handles video resolution switching
+
+### 🎛️ **Main Application**
+- **`zoom_v-sdk_linux_bot.cpp`**: Main application logic
+  - GTK GUI setup and event handling
+  - Zoom SDK initialization and session management
+  - Audio/video control integration
+  - Device enumeration and selection
+
+### ⚙️ **Build & Configuration**
+- **`CMakeLists.txt`**: Build system configuration
+  - Dependency management (GTK, SDL2, ALSA, etc.)
+  - Library linking and compilation flags
+  - Automatic JSON library download
+
+- **`config.json`**: Runtime configuration
+  - Session parameters (name, password, token)
+  - JWT authentication settings
+
+## 📂 Root Directory Files
+
+### 📖 **Documentation**
+- **`README.md`**: Comprehensive project documentation
+  - Setup instructions and dependencies
+  - Feature overview and architecture
+  - Build and troubleshooting guides
+
+### 🔧 **Version Control**
+- **`.gitignore`**: Git ignore rules
+  - Excludes build artifacts and temporary files
+  - Keeps repository clean
+
+### 📁 **Project Structure**
+- **`src/`**: Main source code directory
+  - Contains all C++ source files
+  - Build system files
+  - SDK libraries and headers
+
+## 🔗 File Dependencies & Architecture
+
+### SDK Integration Flow
+```
+Zoom SDK → VideoDisplayBridge → VideoRenderer → GTK Display
+   ↓
+AudioPlayback → ALSA → System Speakers
+```
+
+### Key Relationships
+- **`VideoRenderer`** depends on SDL2 and GTK for display
+- **`AudioPlayback`** depends on ALSA for audio output
+- **`ZoomVideoRenderer`** depends on Zoom SDK headers
+- **`CMakeLists.txt`** manages all library linking and dependencies
+- All video components integrate through **`VideoDisplayBridge`**
+
+### Build Dependencies
+- **GTKmm**: GUI framework and window management
+- **SDL2**: Video rendering and frame conversion
+- **ALSA**: Professional audio playback system
+- **cURL**: HTTP requests (if used)
+- **nlohmann/json**: JSON parsing (auto-downloaded)
+- **Zoom Video SDK**: Core video conferencing functionality
+
 ### Key Features Implemented
 
 #### Separate Video Controls
@@ -360,5 +460,3 @@ pkg-config --modversion gtk+-3.0
 # Verify SDL2 installation
 pkg-config --modversion sdl2
 ```
-
-
